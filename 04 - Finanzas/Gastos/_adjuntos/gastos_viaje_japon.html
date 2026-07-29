@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gastos Viaje Japón · Marzo 2026</title>
+<style>
+  :root {
+    --bg:#0f1117;--card:#1a1d2e;--card2:#1f2235;--border:#2a2d45;
+    --text:#e2e8f0;--muted:#94a3b8;--accent:#6366f1;--green:#10b981;
+    --yellow:#f59e0b;--red:#ef4444;--blue:#3b82f6;--pink:#ec4899;--orange:#fb923c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;font-size:14px}
+  header{background:linear-gradient(135deg,#1e1b4b,#312e81,#1e1b4b);padding:28px 32px 20px;border-bottom:1px solid var(--border)}
+  header h1{font-size:22px;font-weight:700;color:#fff}
+  header p{color:#a5b4fc;font-size:13px;margin-top:4px}
+  .container{max-width:1450px;margin:0 auto;padding:24px 20px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px;margin-bottom:24px}
+  .sc{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px}
+  .sl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+  .sv{font-size:22px;font-weight:700}
+  .ss{font-size:11px;color:var(--muted);margin-top:4px}
+  .vb{color:var(--blue)}.va{color:var(--accent)}.vp{color:var(--pink)}.vy{color:var(--yellow)}.vg{color:var(--green)}
+  .filters{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end}
+  .fg{display:flex;flex-direction:column;gap:5px}
+  .fg label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  select,input[type=text]{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:7px 10px;font-size:13px;outline:none}
+  select:focus,input:focus{border-color:var(--accent)}
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{cursor:pointer;padding:6px 14px;border-radius:20px;font-size:12px;border:1px solid var(--border);transition:all .15s;user-select:none;color:var(--muted);background:var(--bg)}
+  .pill:hover{border-color:var(--muted)}
+  .pill.pa.active{background:rgba(99,102,241,.2);border-color:var(--accent);color:var(--accent)}
+  .pill.pg.active{background:rgba(245,158,11,.2);border-color:var(--yellow);color:var(--yellow)}
+  .pill.pp.active{background:rgba(251,146,60,.2);border-color:var(--orange);color:var(--orange)}
+  .pill.ppe.active{background:rgba(59,130,246,.2);border-color:var(--blue);color:var(--blue)}
+  .pill.pn.active{background:rgba(148,163,184,.1);border-color:var(--muted);color:var(--muted)}
+  .toggle-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);padding-bottom:2px}
+  input[type=checkbox]{accent-color:var(--accent);width:14px;height:14px}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--muted);margin-bottom:16px}
+  .li{display:flex;align-items:center;gap:7px}
+  .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+  .tw{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  table{width:100%;border-collapse:collapse}
+  thead th{background:var(--card2);padding:10px 14px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none}
+  thead th:hover{color:var(--text)} thead th.sorted{color:var(--accent)}
+  tbody tr{border-top:1px solid var(--border);transition:background .1s}
+  tbody tr:hover td{background:rgba(255,255,255,.025)}
+  td{padding:9px 14px;vertical-align:middle}
+  tr.rg td:first-child{border-left:3px solid var(--yellow)}
+  tr.rp td:first-child{border-left:3px solid var(--orange)}
+  tr.rpe td:first-child{border-left:3px solid var(--blue)}
+  tr.rn td{opacity:.4} tr.rn td:first-child{border-left:3px solid var(--border)}
+  .badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:500;white-space:nowrap}
+  .bg2{background:rgba(245,158,11,.15);color:var(--yellow)}
+  .bp2{background:rgba(251,146,60,.15);color:var(--orange)}
+  .bpe2{background:rgba(59,130,246,.15);color:var(--blue)}
+  .bn2{background:rgba(148,163,184,.1);color:var(--muted)}
+  .ai{display:inline-block;padding:1px 8px;border-radius:8px;font-size:11px;background:rgba(99,102,241,.15);color:var(--accent)}
+  .ar{display:inline-block;padding:1px 8px;border-radius:8px;font-size:11px;background:rgba(236,72,153,.15);color:var(--pink)}
+  .an{color:var(--red);font-weight:600;font-variant-numeric:tabular-nums}
+  .ap{color:var(--green);font-weight:600;font-variant-numeric:tabular-nums}
+  .orig{font-size:11px;color:var(--muted)} .note{font-size:11px;color:var(--muted)}
+  tr.dr td{background:rgba(99,102,241,.06);color:var(--accent);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;padding:5px 14px}
+  .sbar{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;background:var(--card2);border-top:1px solid var(--border)}
+  .sbar span{font-size:12px;color:var(--muted)} .sbar .tf{font-weight:700;font-size:15px;color:var(--text)}
+  .nr{text-align:center;padding:48px;color:var(--muted)}
+  .tc-badge{display:inline-block;padding:1px 7px;border-radius:8px;font-size:11px;font-weight:600;background:rgba(16,185,129,.18);color:#10b981;border:1px solid rgba(16,185,129,.3);margin-left:6px;vertical-align:middle}
+  tr.rtc td:first-child{border-left:3px solid #10b981 !important}
+
+
+  .tc-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:rgba(16,185,129,.18);color:#10b981;border:1px solid rgba(16,185,129,.3);margin-left:6px}
+  tr.rtc td:first-child{border-left:3px solid #10b981 !important}
+
+</style>
+</head>
+<body>
+<header>
+  <h1>&#127471;&#127477; Gastos Viaje Jap&#243;n &middot; Marzo 2026</h1>
+  <p>6 &ndash; 22 Mar &middot; Imagin/CaixaBank + Revolut &middot; Grupo de 4 personas</p>
+</header>
+<div class="container">
+  <div class="stats">
+    <div class="sc"><div class="sl">Total viaje</div><div class="sv vb">2.014,79 &#8364;</div><div class="ss">94 transacciones</div></div>
+    <div class="sc"><div class="sl">Imagin / CaixaBank</div><div class="sv va">980,58 &#8364;</div><div class="ss">cuenta principal</div></div>
+    <div class="sc"><div class="sl">Revolut</div><div class="sv vp">1.034,21 &#8364;</div><div class="ss">pagos en JPY</div></div>
+    <div class="sc"><div class="sl">Posible grupo</div><div class="sv vy" id="sg">&#8212;</div><div class="ss">restaurantes + grandes</div></div>
+    <div class="sc"><div class="sl">Personal estimado</div><div class="sv vb" id="spe">&#8212;</div><div class="ss">compras individuales</div></div>
+  </div>
+
+  <div class="filters">
+    <div class="fg"><label>Buscar</label><input type="text" id="qi" placeholder="Concepto, categor&#237;a&#8230;" style="width:210px"></div>
+    <div class="fg"><label>Cuenta</label>
+      <select id="ai"><option value="">Todas</option><option value="Imagin">Imagin</option><option value="Revolut">Revolut</option></select>
+    </div>
+    <div class="fg"><label>Tipo de gasto</label>
+      <div class="pills">
+        <span class="pill pa active" data-f="all">Todo</span>
+        <span class="pill pg" data-f="group">&#127869; Grupo seguro</span>
+        <span class="pill pp" data-f="possible_group">&#128717; Posible grupo</span>
+        <span class="pill ppe" data-f="personal">&#128100; Personal</span>
+        <span class="pill pn" data-f="not_trip">&#8212; No viaje</span>
+      </div>
+    </div>
+    <div class="toggle-row"><input type="checkbox" id="hn" checked><label for="hn">Ocultar no relacionados con el viaje</label></div>
+  </div>
+
+  <div class="legend">
+    <div class="li"><div class="dot" style="background:#10b981"></div>&#10003; Ya registrado en Tricount</div>
+    <div class="li"><div class="dot" style="background:var(--yellow)"></div>Grupo seguro (restaurantes donde pagaste t&#250;)</div>
+    <div class="li"><div class="dot" style="background:var(--orange)"></div>Posible grupo (tiendas grandes, cash, supermercados)</div>
+    <div class="li"><div class="dot" style="background:var(--blue)"></div>Personal (compras individuales, transporte, eSIM)</div>
+    <div class="li"><div class="dot" style="background:var(--border)"></div>No relacionado con el viaje</div>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead><tr>
+        <th onclick="srt('date')" data-col="date">Fecha &#8597;</th>
+        <th onclick="srt('concept')" data-col="concept">Concepto &#8597;</th>
+        <th onclick="srt('cat')" data-col="cat">Categor&#237;a &#8597;</th>
+        <th onclick="srt('amt')" data-col="amt">Importe &#8597;</th>
+        <th>Original JPY</th>
+        <th onclick="srt('acc')" data-col="acc">Cuenta &#8597;</th>
+        <th>Clasificaci&#243;n</th>
+        <th>Nota</th>
+      </tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+    <div class="sbar"><span id="ri">&#8212; filas</span><span>Total filtrado: <span class="tf" id="ta">&#8212;</span></span></div>
+  </div>
+</div>
+<script>
+const D=[
+{date:"2026-03-06",concept:"AEROP. ADOLFO SUAREZ MADR",cat:"Viaje",amt:-12.25,acc:"Imagin",trip:true,grp:"personal",note:"Aeropuerto Madrid (ida)",jpy:""},
+{date:"2026-03-07",concept:"QUALTRIM.COM",cat:"Electr\xf3nica",amt:-8.65,acc:"Imagin",trip:true,grp:"personal",note:"Pre-viaje",jpy:""},
+{date:"2026-03-07",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-7.55,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-07",concept:"JR EAST",cat:"Transporte",amt:-5.48,acc:"Imagin",trip:true,grp:"personal",note:"Metro/tren Tokio",jpy:""},
+{date:"2026-03-07",concept:"BEIJINGSHOUDUJICHANGCA",cat:"Restaurantes",amt:-9.93,acc:"Imagin",trip:true,grp:"personal",note:"Aeropuerto Beijing (escala)",jpy:""},
+{date:"2026-03-08",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-3.65,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-08",concept:"KATSUYASHIBUYA",cat:"Restaurantes",amt:-10.47,acc:"Imagin",trip:true,grp:"group",note:"Katsuya Shibuya",jpy:""},
+{date:"2026-03-08",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-1.80,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-08",concept:"LAWSON",cat:"Supers",amt:-1.39,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-08",concept:"SHIBUYA-KU",cat:"Cajero",amt:-55.43,acc:"Imagin",trip:true,grp:"possible_group",note:"Cajero Shibuya → efectivo grupo",jpy:""},
+{date:"2026-03-09",concept:"BIZUM ENVIADO",cat:"Bizum",amt:-35.00,acc:"Imagin",trip:false,grp:"not_trip",note:"",jpy:""},
+{date:"2026-03-10",concept:"BIZUM RECIBIDO",cat:"Bizum",amt:47.00,acc:"Imagin",trip:false,grp:"not_trip",note:"",jpy:""},
+{date:"2026-03-10",concept:"Google One",cat:"Suscripci\xf3n",amt:-7.99,acc:"Imagin",trip:false,grp:"not_trip",note:"",jpy:""},
+{date:"2026-03-10",concept:"KOURAGUMI SECOND STORE",cat:"Tienda",amt:-119.52,acc:"Revolut",trip:true,grp:"group",tc:true,note:"= Sushi mercado tokio (Tricount)",jpy:"-21.800 \xa5"},
+{date:"2026-03-10",concept:"FAMILYMART",cat:"Supers",amt:-0.66,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-120 \xa5"},
+{date:"2026-03-10",concept:"BITSUKUKAMERAGURU-PU(O-SO",cat:"Electr\xf3nica",amt:-6.03,acc:"Revolut",trip:true,grp:"personal",note:"BIC Camera",jpy:"-1.100 \xa5"},
+{date:"2026-03-10",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-5.41,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-987 \xa5"},
+{date:"2026-03-10",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-0.77,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-140 \xa5"},
+{date:"2026-03-11",concept:"JAPANPOST BANK(445950)",cat:"Cajero",amt:-55.82,acc:"Imagin",trip:true,grp:"possible_group",note:"Cajero Japan Post",jpy:""},
+{date:"2026-03-11",concept:"JMS*TORECARU AKIHABARA",cat:"Tienda",amt:-31.95,acc:"Revolut",trip:true,grp:"personal",note:"Trocadero Akihabara",jpy:"-5.827 \xa5"},
+{date:"2026-03-11",concept:"FAMILYMART",cat:"Supers",amt:-5.75,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-1.048 \xa5"},
+{date:"2026-03-12",concept:"FAMILYMART",cat:"Supers",amt:-8.63,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-1.574 \xa5"},
+{date:"2026-03-12",concept:"LAWSON",cat:"Supers",amt:-3.68,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-672 \xa5"},
+{date:"2026-03-12",concept:"LAWSON",cat:"Supers",amt:-4.03,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-735 \xa5"},
+{date:"2026-03-12",concept:"UNIQLO CO.,LTD",cat:"Ropa",amt:-10.91,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-1.990 \xa5"},
+{date:"2026-03-12",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-4.12,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-752 \xa5"},
+{date:"2026-03-13",concept:"YUKARI SONEZAKI",cat:"Restaurantes",amt:-49.77,acc:"Imagin",trip:true,grp:"group",note:"Restaurante Osaka",tc:true,jpy:""},
+{date:"2026-03-13",concept:"FAMILYMART",cat:"Supers",amt:-1.70,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-310 \xa5"},
+{date:"2026-03-13",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-1.70,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-311 \xa5"},
+{date:"2026-03-13",concept:"SQ*SUGARI",cat:"Restaurantes",amt:-63.33,acc:"Revolut",trip:true,grp:"group",note:"Restaurante Kyoto",tc:true,jpy:"-11.594 \xa5"},
+{date:"2026-03-13",concept:"SQ*KURASU KYOTO STAND",cat:"Caf\xe9",amt:-6.01,acc:"Revolut",trip:true,grp:"personal",note:"Caf\xe9 Kyoto",jpy:"-1.100 \xa5"},
+{date:"2026-03-13",concept:"KAWARAMACHI OPA",cat:"CC",amt:-31.05,acc:"Revolut",trip:true,grp:"possible_group",note:"CC Kyoto",jpy:"-5.665 \xa5"},
+{date:"2026-03-13",concept:"KAWARAMACHI OPA",cat:"CC",amt:-23.65,acc:"Revolut",trip:true,grp:"possible_group",note:"CC Kyoto",jpy:"-4.315 \xa5"},
+{date:"2026-03-13",concept:"AEONMALL KYOTO",cat:"CC",amt:-2.38,acc:"Revolut",trip:true,grp:"possible_group",note:"",jpy:"-434 \xa5"},
+{date:"2026-03-14",concept:"KANAZAWA-SHI",cat:"Cajero",amt:-55.46,acc:"Imagin",trip:true,grp:"possible_group",note:"Cajero Kanazawa",jpy:""},
+{date:"2026-03-14",concept:"KIFUNE SHRINE",cat:"Cultura",amt:-1.64,acc:"Revolut",trip:true,grp:"personal",note:"Santuario Kifune",jpy:"-300 \xa5"},
+{date:"2026-03-14",concept:"HASUBURAUNHIROSHIMAEKITEN",cat:"Restaurantes",amt:-7.17,acc:"Revolut",trip:true,grp:"possible_group",note:"",jpy:"-1.315 \xa5"},
+{date:"2026-03-14",concept:"FAMILYMART",cat:"Supers",amt:-0.78,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-143 \xa5"},
+{date:"2026-03-14",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-3.90,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-714 \xa5"},
+{date:"2026-03-15",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-4.08,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-15",concept:"KANAZAWAHIYAKUBANGAI",cat:"Mercado",amt:-14.34,acc:"Imagin",trip:true,grp:"possible_group",note:"Mercado Kanazawa",jpy:""},
+{date:"2026-03-15",concept:"POKEMON CENTER OSAKA",cat:"Tienda",amt:-19.67,acc:"Revolut",trip:true,grp:"possible_group",note:"Pok\xe9mon Center Osaka",jpy:"-3.605 \xa5"},
+{date:"2026-03-16",concept:"GOOGLE *YouTubePremium",cat:"Suscripci\xf3n",amt:-13.99,acc:"Imagin",trip:false,grp:"not_trip",note:"",jpy:""},
+{date:"2026-03-16",concept:"SWAY KANAZAWA",cat:"Caf\xe9",amt:-3.29,acc:"Imagin",trip:true,grp:"personal",note:"Caf\xe9 Kanazawa",jpy:""},
+{date:"2026-03-16",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-1.84,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-16",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-3.75,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-16",concept:"KENROKU PARKING",cat:"Transporte",amt:-6.86,acc:"Imagin",trip:true,grp:"personal",note:"Parking Jard\xedn Kenroku",jpy:""},
+{date:"2026-03-16",concept:"KANAZAWA-SHI",cat:"Cajero",amt:-55.46,acc:"Imagin",trip:true,grp:"possible_group",note:"Cajero Kanazawa",jpy:""},
+{date:"2026-03-16",concept:"FAMILYMART",cat:"Supers",amt:-7.18,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-1.318 \xa5"},
+{date:"2026-03-16",concept:"FAMILYMART",cat:"Supers",amt:-2.39,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-438 \xa5"},
+{date:"2026-03-16",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-2.28,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-419 \xa5"},
+{date:"2026-03-16",concept:"KATSUO NAMBA",cat:"Restaurantes",amt:-43.92,acc:"Revolut",trip:true,grp:"group",note:"Restaurante Namba",tc:true,jpy:"-8.048 \xa5"},
+{date:"2026-03-16",concept:"YAKITORIGEKIJOTABIDORIURA",cat:"Restaurantes",amt:-106.19,acc:"Revolut",trip:true,grp:"group",note:"Yakitori (ticket alto → grupo)",tc:true,jpy:"-19.357 \xa5"},
+{date:"2026-03-16",concept:"6APARTMENTCOFFEE",cat:"Caf\xe9",amt:-7.02,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-1.280 \xa5"},
+{date:"2026-03-16",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-1.57,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-288 \xa5"},
+{date:"2026-03-17",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-6.09,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-17",concept:"HUB IKEBUKURO SUNSHINE",cat:"Bar/Rest.",amt:-21.99,acc:"Imagin",trip:true,grp:"group",note:"Bar Ikebukuro",jpy:""},
+{date:"2026-03-17",concept:"FAMILYMART",cat:"Supers",amt:-2.39,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-17",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-2.06,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-17",concept:"SUNSHINE CITY",cat:"CC",amt:-18.23,acc:"Imagin",trip:true,grp:"possible_group",note:"CC Sunshine City Ikebukuro",jpy:""},
+{date:"2026-03-17",concept:"LAWSON",cat:"Supers",amt:-0.79,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-17",concept:"SUKIYA",cat:"Restaurantes",amt:-19.69,acc:"Imagin",trip:true,grp:"group",note:"Cadena gyudon",jpy:""},
+{date:"2026-03-17",concept:"OTOMOROSINKANSEN",cat:"Transporte",amt:-1.98,acc:"Imagin",trip:true,grp:"personal",note:"Shinkansen snack",jpy:""},
+{date:"2026-03-17",concept:"FAMILYMART",cat:"Supers",amt:-4.52,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-824 \xa5"},
+{date:"2026-03-17",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-18.53,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-3.377 \xa5"},
+{date:"2026-03-17",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-0.89,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-162 \xa5"},
+{date:"2026-03-18",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-7.77,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-18",concept:"ANIMATE AKIHABARA",cat:"Tienda",amt:-21.93,acc:"Imagin",trip:true,grp:"possible_group",note:"Animate Akihabara",jpy:""},
+{date:"2026-03-18",concept:"LAWSON",cat:"Supers",amt:-1.77,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-18",concept:"FAMILYMART",cat:"Supers",amt:-1.29,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-18",concept:"FAMILYMART",cat:"Supers",amt:-4.58,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-18",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-0.86,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-156 \xa5"},
+{date:"2026-03-18",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-6.80,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-1.239 \xa5"},
+{date:"2026-03-18",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-3.43,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-626 \xa5"},
+{date:"2026-03-18",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-2.81,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-512 \xa5"},
+{date:"2026-03-19",concept:"SWEET PALACE HARAJUKU",cat:"Caf\xe9/Dulces",amt:-4.37,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-19",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-2.74,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-19",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-1.30,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-19",concept:"MIZUNO TOKYO",cat:"Ropa/Deporte",amt:-107.49,acc:"Imagin",trip:true,grp:"possible_group",note:"Mizuno Tokio",jpy:""},
+{date:"2026-03-19",concept:"MIYATABUNGU",cat:"Papeler\xeda",amt:-9.94,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-19",concept:"LAWSON",cat:"Supers",amt:-3.41,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-19",concept:"BOOKOFF IKEBUKUROSUNSHINE",cat:"Tienda",amt:-58.49,acc:"Revolut",trip:true,grp:"possible_group",note:"Book Off (segunda mano)",jpy:"-10.639 \xa5"},
+{date:"2026-03-19",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-2.96,acc:"Revolut",trip:true,grp:"personal",note:"",jpy:"-540 \xa5"},
+{date:"2026-03-20",concept:"GOOGLE*GOOGLE PLAY APP",cat:"Suscripci\xf3n",amt:-5.99,acc:"Imagin",trip:false,grp:"not_trip",note:"",jpy:""},
+{date:"2026-03-20",concept:"KANEKICHIEN",cat:"Varios",amt:-14.31,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-20",concept:"BIZUM RECIBIDO",cat:"Bizum",amt:53.00,acc:"Imagin",trip:false,grp:"not_trip",note:"",jpy:""},
+{date:"2026-03-20",concept:"SEVEN-ELEVEN",cat:"Supers",amt:-1.30,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-20",concept:"FAMILYMART",cat:"Supers",amt:-7.84,acc:"Imagin",trip:true,grp:"personal",note:"",jpy:""},
+{date:"2026-03-20",concept:"DONQUIJOTE AKIHABARA",cat:"Tienda",amt:-137.45,acc:"Revolut",trip:true,grp:"possible_group",note:"Don Quijote Akihabara",jpy:"-25.127 \xa5"},
+{date:"2026-03-21",concept:"TPV ESIMFLAG EUR",cat:"Telefon\xeda",amt:-5.00,acc:"Imagin",trip:true,grp:"personal",note:"eSIM Jap\xf3n",jpy:""},
+{date:"2026-03-21",concept:"TCS LAMB",cat:"Ocio",amt:-213.62,acc:"Imagin",trip:true,grp:"personal",note:"TCS Lamb (personal)",jpy:""},
+{date:"2026-03-21",concept:"JR EAST SHOPPING CENTER",cat:"Tienda",amt:-69.89,acc:"Imagin",trip:true,grp:"possible_group",note:"JR East Shopping",jpy:""},
+{date:"2026-03-21",concept:"KEIO DEPT STORE SHIN",cat:"Tienda",amt:-57.24,acc:"Imagin",trip:true,grp:"possible_group",note:"Grandes almacenes Keio",jpy:""},
+{date:"2026-03-21",concept:"SHIBUYA PARCO",cat:"CC",amt:-49.18,acc:"Revolut",trip:true,grp:"possible_group",note:"Shibuya Parco",jpy:"-9.000 \xa5"},
+{date:"2026-03-21",concept:"POKEMON CENTER SHIBUYA",cat:"Tienda",amt:-75.36,acc:"Revolut",trip:true,grp:"personal",note:"Pok\xe9mon Center Shibuya",jpy:"-13.791 \xa5"},
+{date:"2026-03-21",concept:"SQ*LIBERTYWALK",cat:"Restaurantes",amt:-89.61,acc:"Revolut",trip:true,grp:"personal",note:"Liberty Walk (\xfaltimo d\xeda)",jpy:"-16.400 \xa5"},
+{date:"2026-03-21",concept:"RAKUTENPAY BSIDELABELHARA",cat:"Tienda",amt:-15.93,acc:"Revolut",trip:true,grp:"possible_group",note:"",jpy:"-2.915 \xa5"},
+{date:"2026-03-22",concept:"BKT-MAD-PARK-O-CA",cat:"Transporte",amt:-4.30,acc:"Imagin",trip:true,grp:"personal",note:"Parking Madrid (vuelta)",jpy:""},
+{date:"2026-03-22",concept:"POKEMON STORE TOKYO STA",cat:"Tienda",amt:-29.72,acc:"Revolut",trip:true,grp:"possible_group",note:"Pok\xe9mon Store Estaci\xf3n Tokio",jpy:"-5.410 \xa5"},
+];
+const DAYS={"2026-03-06":"📅 Vie 6 Mar — Salida Madrid ✈ Beijing","2026-03-07":"📅 S\xe1b 7 Mar — Llegada Tokio (Shibuya)","2026-03-08":"📅 Dom 8 Mar — Tokio / Shibuya","2026-03-09":"📅 Lun 9 Mar","2026-03-10":"📅 Mar 10 Mar — Akihabara · Shibuya","2026-03-11":"📅 Mi\xe9 11 Mar — Akihabara","2026-03-12":"📅 Jue 12 Mar — Kyoto (llegada)","2026-03-13":"📅 Vie 13 Mar — Kyoto","2026-03-14":"📅 S\xe1b 14 Mar — Kyoto → Kanazawa","2026-03-15":"📅 Dom 15 Mar — Kanazawa / Osaka","2026-03-16":"📅 Lun 16 Mar — Osaka / Namba","2026-03-17":"📅 Mar 17 Mar — Tokio (vuelta) / Ikebukuro","2026-03-18":"📅 Mi\xe9 18 Mar — Akihabara","2026-03-19":"📅 Jue 19 Mar — Harajuku · Ikebukuro","2026-03-20":"📅 Vie 20 Mar — Akihabara","2026-03-21":"📅 S\xe1b 21 Mar — Shibuya · \xdaltimo d\xeda","2026-03-22":"📅 Dom 22 Mar — Vuelta a Madrid ✈"};
+let sc='date',sd=1,af='all';
+function cs(){
+  const e=D.filter(t=>t.trip&&t.amt<0);
+  const g=e.filter(t=>['group','possible_group'].includes(t.grp));
+  const p=e.filter(t=>t.grp==='personal');
+  document.getElementById('sg').textContent=g.reduce((s,t)=>s+Math.abs(t.amt),0).toFixed(2).replace('.',',')+' €';
+  document.getElementById('spe').textContent=p.reduce((s,t)=>s+Math.abs(t.amt),0).toFixed(2).replace('.',',')+' €';
+}
+function gf(){
+  const q=document.getElementById('qi').value.toLowerCase();
+  const ac=document.getElementById('ai').value;
+  const hn=document.getElementById('hn').checked;
+  return D.filter(t=>{
+    if(hn&&!t.trip)return false;
+    if(af!=='all'&&t.grp!==af)return false;
+    if(ac&&t.acc!==ac)return false;
+    if(q&&!t.concept.toLowerCase().includes(q)&&!t.cat.toLowerCase().includes(q)&&!t.note.toLowerCase().includes(q))return false;
+    return true;
+  });
+}
+function render(){
+  const rows=gf().slice().sort((a,b)=>{
+    const fld=sc==='amt'?null:sc;
+    const av=sc==='amt'?Math.abs(a.amt):a[sc];
+    const bv=sc==='amt'?Math.abs(b.amt):b[sc];
+    if(av<bv)return -sd;if(av>bv)return sd;return 0;
+  });
+  let html='',ld='',tot=0;
+  rows.forEach(t=>{
+    if(t.date!==ld&&sc==='date'){html+=`<tr class="dr"><td colspan="8">${DAYS[t.date]||t.date}</td></tr>`;ld=t.date;}
+    const rc=(t.trip?`r${t.grp==='group'?'g':t.grp==='possible_group'?'p':t.grp==='personal'?'pe':'n'}`:'rn')+(t.tc?' rtc':'');
+    const ac=t.amt<0?'an':'ap';const sg=t.amt<0?'−':'+';
+    const fa=Math.abs(t.amt).toFixed(2).replace('.',',');
+    if(t.trip&&t.amt<0)tot+=Math.abs(t.amt);
+    let badge='';
+    if(t.grp==='group')badge='<span class="badge bg2">🍽 Grupo</span>';
+    else if(t.grp==='possible_group')badge='<span class="badge bp2">🛒 Posible grupo</span>';
+    else if(t.grp==='personal')badge='<span class="badge bpe2">👤 Personal</span>';
+    else badge='<span class="badge bn2">— No viaje</span>';
+    const at=t.acc==='Revolut'?'<span class="ar">Revolut</span>':'<span class="ai">Imagin</span>';
+    html+=`<tr class="${rc}"><td>${t.date.slice(8)}/${t.date.slice(5,7)}</td><td><strong>${t.concept}</strong>${t.tc?"<span class='tc-badge'>✓ Tricount</span>":""}</td><td style="font-size:12px;color:var(--muted)">${t.cat}</td><td class="${ac}">${sg} ${fa} €</td><td class="orig">${t.jpy}</td><td>${at}</td><td>${badge}</td><td class="note">${t.note}</td></tr>`;
+  });
+  if(!rows.length)html='<tr><td colspan="8" class="nr">Sin resultados</td></tr>';
+  document.getElementById('tb').innerHTML=html;
+  document.getElementById('ri').textContent=rows.filter(r=>r.trip).length+' gastos del viaje';
+  document.getElementById('ta').textContent=tot.toFixed(2).replace('.',',')+' €';
+}
+function srt(c){if(sc===c)sd*=-1;else{sc=c;sd=1;}document.querySelectorAll('thead th').forEach(t=>t.classList.remove('sorted'));document.querySelector(`[data-col="${c}"]`)?.classList.add('sorted');render();}
+document.querySelectorAll('.pill').forEach(p=>{p.addEventListener('click',()=>{document.querySelectorAll('.pill').forEach(pp=>pp.classList.remove('active'));p.classList.add('active');af=p.dataset.f;render();});});
+['qi','ai','hn'].forEach(id=>{document.getElementById(id).addEventListener('change',render);document.getElementById(id).addEventListener('input',render);});
+cs();render();
+</script>
+</body>
+</html>

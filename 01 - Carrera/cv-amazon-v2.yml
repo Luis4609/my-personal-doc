@@ -1,0 +1,86 @@
+cv:
+  name: Luis Monzón
+  headline: Backend Software Engineer | Distributed Systems | Event-Driven Architectures | Scalable Platforms
+  location: Madrid, Spain
+  email: luismonzon4609@gmail.com
+  phone: "+34 647564130"
+  social_networks:
+    - network: LinkedIn
+      username: luismonzonpedreira
+    - network: GitHub
+      username: Luis4609
+
+  sections:
+
+    profile:
+      - Backend Software Engineer with 4+ years of experience building and scaling distributed, event-driven systems in the financial and retail sectors. Strong focus on high-throughput architectures (Kafka, RabbitMQ) and end-to-end ownership of the software lifecycle, from design to production support. Currently preparing the AWS Certified Developer – Associate certification.
+
+    experience:
+      - company: Minsait
+        position: Software Engineer
+        start_date: 2024-07
+        end_date: present
+        location: Madrid, Spain
+        highlights:
+          - Owned end-to-end development lifecycle of a distributed billing platform for Inditex's e-commerce division, processing 100K+ events/day in production
+          - Designed and implemented event-driven architecture using Kafka and RabbitMQ for scalable, decoupled systems
+          - Improved system performance by 15% through payload optimization and parallel consumer processing
+          - Built microservices for audit, billing, and document management with focus on reliability and extensibility
+          - Implemented resilience patterns (Dead Letter Queues, retries), and deployed and operated services on OpenShift with high availability
+
+      - company: Optimissa
+        position: Backend Developer
+        start_date: 2022-06
+        end_date: 2024-07
+        location: Madrid, Spain
+        highlights:
+          - Developed backend systems for large financial institutions (BBVA CIB, BME) in high-reliability environments
+          - Implemented business-critical features using Java, Spring Boot, and Python across the full SDLC
+          - Improved system stability by identifying and resolving critical production incidents
+
+    education:
+      - institution: UNIR (International University of La Rioja)
+        area: Computer Engineering
+        degree: B.Sc.
+        start_date: 2024-09
+        end_date: 2028-01
+        summary: "Expected graduation: January 2028"
+
+      - institution: IES Clara del Rey
+        area: Web Application Development (Higher Vocational Degree)
+        start_date: 2020-09
+        end_date: 2024-06
+
+      - institution: Polytechnic University of Madrid (UPM)
+        area: Mathematics & Computer Science
+        summary: 3 years of coursework completed
+
+    certifications:
+      - label: AWS Certified Developer – Associate (DVA-C02)
+        details: "In progress — exam planned for September 2026"
+
+    skills:
+      - label: Programming Languages
+        details: Java (8/17/21), Python
+
+      - label: Backend & Distributed Systems
+        details: Spring Boot, Microservices, Event-Driven Architecture, REST APIs
+
+      - label: Messaging & Streaming
+        details: Kafka, RabbitMQ
+
+      - label: Databases
+        details: SQL (PostgreSQL/Oracle), MongoDB
+
+      - label: Cloud & DevOps
+        details: OpenShift, Docker, CI/CD, Git, Jira
+
+      - label: Engineering Practices
+        details: Agile, Code Reviews, Testing (JUnit, Mockito), System Design, Production Support
+
+    languages:
+      - label: Spanish
+        details: Native
+
+      - label: English
+        details: Professional working proficiency (B2/C1)

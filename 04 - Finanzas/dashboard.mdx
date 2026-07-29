@@ -1,0 +1,363 @@
+import {
+  PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer,
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, LabelList,
+  RadarChart, Radar, PolarGrid, PolarAngleAxis,
+} from 'recharts'
+
+export const UPDATED = '29/06/2026'
+
+{/* ── DATA ──────────────────────────────────────────────────────────────── */}
+
+export const trPortfolio = [
+  { ticker: 'ASML',  nombre: 'ASML N.V.',          valor: 3128.70, compra: 1251.48, rent:  1.50   },
+  { ticker: 'GOOGL', nombre: 'Alphabet (A)',         valor: 3010.30, compra: 1440.33, rent:  1.09   },
+  { ticker: 'AMZN',  nombre: 'Amazon.com',           valor: 2120.32, compra: 1755.96, rent:  0.2075 },
+  { ticker: 'META',  nombre: 'Meta Platforms',       valor: 1052.12, compra: 1175.95, rent: -0.1053 },
+  { ticker: 'HIMS',  nombre: 'Hims & Hers Health',  valor:  872.22, compra:  678.40, rent:  0.2857 },
+]
+
+export const t212Portfolio = [
+  { ticker: 'GOOGL', nombre: 'Alphabet (Class A)',         valor: 1246.88, compra:  628.91, rent:  0.9826  },
+  { ticker: 'AMZN',  nombre: 'Amazon',                     valor: 1232.38, compra: 1140.47, rent:  0.0806  },
+  { ticker: 'META',  nombre: 'Meta Platforms',             valor: 1001.81, compra: 1080.84, rent: -0.0731  },
+  { ticker: 'TSM',   nombre: 'Taiwan Semiconductor (TSM)', valor:  836.94, compra:  325.99, rent:  1.5674  },
+  { ticker: 'SOFI',  nombre: 'SoFi Technologies',          valor:  722.86, compra:  560.62, rent:  0.2894  },
+  { ticker: 'DUOL',  nombre: 'Duolingo',                   valor:  347.63, compra:  734.05, rent: -0.5264  },
+  { ticker: 'MA',    nombre: 'Mastercard',                 valor:  312.67, compra:  295.81, rent:  0.0570  },
+  { ticker: 'DASH',  nombre: 'DoorDash',                   valor:  227.23, compra:  223.30, rent:  0.0176  },
+]
+
+export const gastosJunio = [
+  { cat: 'Transporte',      importe: 271.27 },
+  { cat: 'Viajes',          importe: 200.00 },
+  { cat: 'Varios',          importe: 183.59 },
+  { cat: 'Cuotas/Subs',    importe:  64.57 },
+  { cat: 'Bizum',           importe:  63.00 },
+  { cat: 'Salud',           importe:  50.10 },
+  { cat: 'Ocio',            importe:  46.99 },
+  { cat: 'Restaurantes',    importe:  42.42 },
+  { cat: 'Entretenimiento', importe:  28.37 },
+  { cat: 'Ropa y calzado',  importe:  25.00 },
+  { cat: 'Supers',          importe:  23.07 },
+  { cat: 'Libros/Prensa',   importe:  18.99 },
+]
+
+export const COLORS_TR  = ['#00C47D','#22d3ee','#60a5fa','#a78bfa','#f472b6']
+export const COLORS_T212 = ['#22d3ee','#60a5fa','#a78bfa','#f59e0b','#34d399','#f87171','#fb923c','#818cf8']
+export const COLORS_G   = ['#3b82f6','#8b5cf6','#6b7280','#f59e0b','#ec4899','#14b8a6','#f97316','#ef4444','#a855f7','#84cc16','#06b6d4','#d97706']
+export const POS = '#22c55e'
+export const NEG = '#ef4444'
+
+export const eur = (n) => n.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })
+export const pct = (n) => `${n >= 0 ? '+' : ''}${(n * 100).toFixed(2)}%`
+
+export const totalTR    = trPortfolio.reduce((s, p) => s + p.valor,  0)
+export const invTR      = trPortfolio.reduce((s, p) => s + p.compra, 0)
+export const gpTR       = totalTR - invTR
+
+export const totalT212  = t212Portfolio.reduce((s, p) => s + p.valor,  0)
+export const invT212    = t212Portfolio.reduce((s, p) => s + p.compra, 0)
+export const gpT212     = totalT212 - invT212
+
+export const totalAll   = totalTR + totalT212
+export const invAll     = invTR + invT212
+export const gpAll      = totalAll - invAll
+
+export const totalGast  = gastosJunio.reduce((s, g) => s + g.importe, 0)
+export const INGRESOS   = 1975
+export const DISPONIBLE = INGRESOS - totalGast
+export const TASA_AHORRO = DISPONIBLE / INGRESOS
+
+export const presupuesto = [
+  { name: 'Fijos',           valor: 315.44,  color: '#ef4444' },
+  { name: 'Var. necesarios', valor:  93.57,  color: '#f59e0b' },
+  { name: 'Discrecional',    valor: 608.36,  color: '#8b5cf6' },
+  { name: 'Disponible',      valor: DISPONIBLE, color: '#22c55e' },
+]
+
+{/* ── Consolidated by ticker ────────────────────────────────────────────── */}
+export const allTickers = [...new Set([...trPortfolio, ...t212Portfolio].map(p => p.ticker))]
+export const consolidated = allTickers.map(ticker => {
+  const tr  = trPortfolio.find(p => p.ticker === ticker)
+  const t2  = t212Portfolio.find(p => p.ticker === ticker)
+  const valor  = (tr?.valor  || 0) + (t2?.valor  || 0)
+  const compra = (tr?.compra || 0) + (t2?.compra || 0)
+  return { ticker, nombre: tr?.nombre || t2?.nombre, valor, compra, gp: valor - compra }
+}).sort((a, b) => b.valor - a.valor)
+
+export const COL_CON = ['#00C47D','#22d3ee','#60a5fa','#a78bfa','#f472b6','#f59e0b','#34d399','#f87171','#818cf8','#fb923c']
+
+{/* ── Tooltips ──────────────────────────────────────────────────────────── */}
+export const TipTR = ({ active, payload }) => {
+  if (!active || !payload?.length) return null
+  const d = payload[0].payload
+  return (
+    <div style={{ background:'#0f172a', border:'1px solid #334155', borderRadius:8, padding:'10px 14px', color:'#fff', fontSize:13 }}>
+      <strong style={{ color: COLORS_TR[trPortfolio.findIndex(p=>p.ticker===d.ticker)] }}>{d.ticker}</strong> — {d.nombre}<br/>
+      Valor: <strong>{eur(d.valor)}</strong><br/>
+      G/P: <span style={{ color: d.rent >= 0 ? POS : NEG }}>{pct(d.rent)}</span>
+    </div>
+  )
+}
+
+export const TipT2 = ({ active, payload }) => {
+  if (!active || !payload?.length) return null
+  const d = payload[0].payload
+  return (
+    <div style={{ background:'#0f172a', border:'1px solid #334155', borderRadius:8, padding:'10px 14px', color:'#fff', fontSize:13 }}>
+      <strong style={{ color: COLORS_T212[t212Portfolio.findIndex(p=>p.ticker===d.ticker)] }}>{d.ticker}</strong> — {d.nombre}<br/>
+      Valor: <strong>{eur(d.valor)}</strong><br/>
+      G/P: <span style={{ color: d.rent >= 0 ? POS : NEG }}>{pct(d.rent)}</span>
+    </div>
+  )
+}
+
+export const TipG = ({ active, payload }) => {
+  if (!active || !payload?.length) return null
+  const d = payload[0].payload
+  return (
+    <div style={{ background:'#0f172a', border:'1px solid #334155', borderRadius:8, padding:'10px 14px', color:'#fff', fontSize:13 }}>
+      <strong>{d.cat}</strong><br/>
+      {eur(d.importe)} — {((d.importe/totalGast)*100).toFixed(1)}%
+    </div>
+  )
+}
+
+export const TipCon = ({ active, payload }) => {
+  if (!active || !payload?.length) return null
+  const d = payload[0].payload
+  return (
+    <div style={{ background:'#0f172a', border:'1px solid #334155', borderRadius:8, padding:'10px 14px', color:'#fff', fontSize:13 }}>
+      <strong>{d.ticker}</strong> — {d.nombre}<br/>
+      Valor total: <strong>{eur(d.valor)}</strong><br/>
+      G/P: <span style={{ color: d.gp >= 0 ? POS : NEG }}>{d.gp >= 0 ? '+' : ''}{eur(d.gp)}</span>
+    </div>
+  )
+}
+
+export const cardStyle = (accent) => ({
+  background:'#0f172a', border:`1px solid ${accent}33`,
+  borderRadius:12, padding:'20px 24px', borderLeft:`3px solid ${accent}`
+})
+
+{/* ══════════════════════════════════════════════════════════════════════════ */}
+
+# 💰 Dashboard Financiero
+
+> Última actualización: **{UPDATED}**
+
+---
+
+## Resumen global
+
+<div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:16, margin:'24px 0' }}>
+  <div style={cardStyle('#8b5cf6')}>
+    <div style={{ color:'#94a3b8', fontSize:11, marginBottom:6, letterSpacing:1 }}>CARTERA TOTAL</div>
+    <div style={{ color:'#f8fafc', fontSize:26, fontWeight:700 }}>{eur(totalAll)}</div>
+    <div style={{ color:POS, fontSize:13, marginTop:4 }}>▲ {eur(gpAll)} ({pct(gpAll/invAll)})</div>
+  </div>
+  <div style={cardStyle('#00C47D')}>
+    <div style={{ color:'#94a3b8', fontSize:11, marginBottom:6, letterSpacing:1 }}>TRADE REPUBLIC</div>
+    <div style={{ color:'#f8fafc', fontSize:26, fontWeight:700 }}>{eur(totalTR)}</div>
+    <div style={{ color:POS, fontSize:13, marginTop:4 }}>▲ {eur(gpTR)} ({pct(gpTR/invTR)})</div>
+  </div>
+  <div style={cardStyle('#0066CC')}>
+    <div style={{ color:'#94a3b8', fontSize:11, marginBottom:6, letterSpacing:1 }}>TRADING 212</div>
+    <div style={{ color:'#f8fafc', fontSize:26, fontWeight:700 }}>{eur(totalT212)}</div>
+    <div style={{ color:POS, fontSize:13, marginTop:4 }}>▲ {eur(gpT212)} ({pct(gpT212/invT212)})</div>
+  </div>
+</div>
+
+<div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:16, margin:'0 0 32px' }}>
+  <div style={cardStyle('#64748b')}>
+    <div style={{ color:'#94a3b8', fontSize:11, marginBottom:6, letterSpacing:1 }}>CAPITAL INVERTIDO</div>
+    <div style={{ color:'#f8fafc', fontSize:22, fontWeight:700 }}>{eur(invAll)}</div>
+  </div>
+  <div style={cardStyle('#f59e0b')}>
+    <div style={{ color:'#94a3b8', fontSize:11, marginBottom:6, letterSpacing:1 }}>GASTOS JUNIO 2026</div>
+    <div style={{ color:'#f8fafc', fontSize:22, fontWeight:700 }}>{eur(totalGast)}</div>
+    <div style={{ color:'#94a3b8', fontSize:13, marginTop:4 }}>de {eur(INGRESOS)} netos · 32 movs</div>
+  </div>
+  <div style={cardStyle('#22c55e')}>
+    <div style={{ color:'#94a3b8', fontSize:11, marginBottom:6, letterSpacing:1 }}>TASA DE AHORRO</div>
+    <div style={{ color:'#22c55e', fontSize:22, fontWeight:700 }}>{(TASA_AHORRO*100).toFixed(1)}%</div>
+    <div style={{ color:'#94a3b8', fontSize:13, marginTop:4 }}>→ {eur(DISPONIBLE)} disponibles</div>
+  </div>
+</div>
+
+---
+
+## 📊 Cartera consolidada por ticker
+
+<ResponsiveContainer width="100%" height={340}>
+  <PieChart>
+    <Pie
+      data={consolidated}
+      dataKey="valor"
+      nameKey="ticker"
+      cx="50%"
+      cy="50%"
+      innerRadius={75}
+      outerRadius={135}
+      paddingAngle={3}
+      label={({ ticker, percent }) => `${ticker} ${(percent*100).toFixed(1)}%`}
+      labelLine
+    >
+      {consolidated.map((e, i) => <Cell key={e.ticker} fill={COL_CON[i % COL_CON.length]} />)}
+    </Pie>
+    <Tooltip content={<TipCon />} />
+  </PieChart>
+</ResponsiveContainer>
+
+<div style={{ overflowX:'auto', margin:'16px 0' }}>
+  <table style={{ width:'100%', borderCollapse:'collapse', fontSize:13 }}>
+    <thead>
+      <tr style={{ background:'#1e293b', color:'#94a3b8' }}>
+        {['','Ticker','Nombre','TR','T212','Total','Invertido','G/P'].map((h,i) => (
+          <th key={i} style={{ padding:'9px 12px', textAlign: i < 3 ? 'left' : 'right', fontWeight:600 }}>{h}</th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {consolidated.map((p, i) => {
+        const inTR  = trPortfolio.find(x => x.ticker === p.ticker)
+        const inT2  = t212Portfolio.find(x => x.ticker === p.ticker)
+        return (
+          <tr key={p.ticker} style={{ background: i%2===0 ? '#0f172a' : '#1a2030' }}>
+            <td style={{ padding:'8px 12px', width:12 }}>
+              <span style={{ width:10, height:10, borderRadius:'50%', background:COL_CON[i], display:'inline-block' }} />
+            </td>
+            <td style={{ padding:'8px 12px', fontWeight:700, color:COL_CON[i] }}>{p.ticker}</td>
+            <td style={{ padding:'8px 12px', color:'#f8fafc' }}>{p.nombre}</td>
+            <td style={{ padding:'8px 12px', textAlign:'right', color: inTR ? '#00C47D' : '#334155' }}>{inTR ? eur(inTR.valor) : '—'}</td>
+            <td style={{ padding:'8px 12px', textAlign:'right', color: inT2 ? '#60a5fa' : '#334155' }}>{inT2 ? eur(inT2.valor) : '—'}</td>
+            <td style={{ padding:'8px 12px', textAlign:'right', fontWeight:600, color:'#f8fafc' }}>{eur(p.valor)}</td>
+            <td style={{ padding:'8px 12px', textAlign:'right', color:'#64748b' }}>{eur(p.compra)}</td>
+            <td style={{ padding:'8px 12px', textAlign:'right', fontWeight:600, color: p.gp>=0 ? POS : NEG }}>{p.gp>=0?'+':''}{eur(p.gp)}</td>
+          </tr>
+        )
+      })}
+    </tbody>
+  </table>
+</div>
+
+---
+
+## 🟢 Trade Republic &nbsp;·&nbsp; 🔵 Trading 212
+
+<div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:24 }}>
+
+<div>
+
+### 🟢 Trade Republic
+
+<ResponsiveContainer width="100%" height={260}>
+  <PieChart>
+    <Pie data={trPortfolio} dataKey="valor" nameKey="ticker"
+      cx="50%" cy="50%" innerRadius={55} outerRadius={100} paddingAngle={3}
+      label={({ ticker, percent }) => `${ticker} ${(percent*100).toFixed(0)}%`} labelLine>
+      {trPortfolio.map((e,i) => <Cell key={e.ticker} fill={COLORS_TR[i]} />)}
+    </Pie>
+    <Tooltip content={<TipTR />} />
+  </PieChart>
+</ResponsiveContainer>
+
+</div>
+
+<div>
+
+### 🔵 Trading 212
+
+<ResponsiveContainer width="100%" height={260}>
+  <PieChart>
+    <Pie data={t212Portfolio} dataKey="valor" nameKey="ticker"
+      cx="50%" cy="50%" innerRadius={55} outerRadius={100} paddingAngle={3}
+      label={({ ticker, percent }) => `${ticker} ${(percent*100).toFixed(0)}%`} labelLine>
+      {t212Portfolio.map((e,i) => <Cell key={e.ticker} fill={COLORS_T212[i]} />)}
+    </Pie>
+    <Tooltip content={<TipT2 />} />
+  </PieChart>
+</ResponsiveContainer>
+
+</div>
+
+</div>
+
+---
+
+## 💼 Ingresos vs Gastos — Junio 2026
+
+<div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:24, margin:'24px 0' }}>
+
+<div>
+
+### Distribución del sueldo
+
+<ResponsiveContainer width="100%" height={280}>
+  <PieChart>
+    <Pie data={presupuesto} dataKey="valor" nameKey="name"
+      cx="50%" cy="50%" innerRadius={65} outerRadius={115} paddingAngle={3}
+      label={({ name, percent }) => `${name} ${(percent*100).toFixed(0)}%`} labelLine>
+      {presupuesto.map((e) => <Cell key={e.name} fill={e.color} />)}
+    </Pie>
+    <Tooltip formatter={(v) => eur(v)} />
+  </PieChart>
+</ResponsiveContainer>
+
+</div>
+
+<div style={{ display:'flex', flexDirection:'column', gap:12, justifyContent:'center', padding:'0 8px' }}>
+
+{presupuesto.map(p => (
+  <div key={p.name} style={{ background:'#0f172a', border:`1px solid ${p.color}33`, borderRadius:8, padding:'12px 16px', borderLeft:`3px solid ${p.color}` }}>
+    <div style={{ display:'flex', justifyContent:'space-between', alignItems:'baseline' }}>
+      <span style={{ color:'#94a3b8', fontSize:12 }}>{p.name}</span>
+      <span style={{ color:p.color, fontWeight:700, fontSize:15 }}>{eur(p.valor)}</span>
+    </div>
+    <div style={{ color:'#475569', fontSize:11, marginTop:3 }}>{((p.valor/INGRESOS)*100).toFixed(1)}% del sueldo</div>
+  </div>
+))}
+
+<div style={{ background:'#0f172a', border:'1px solid #334155', borderRadius:8, padding:'12px 16px', marginTop:4 }}>
+  <div style={{ color:'#64748b', fontSize:11, marginBottom:4 }}>Regla 50/30/20 — ¿cómo vas?</div>
+  <div style={{ fontSize:12, lineHeight:1.8 }}>
+    <span style={{ color:'#22c55e' }}>✅ Necesidades</span> 20,7% (obj. ≤50%)<br/>
+    <span style={{ color:'#f59e0b' }}>⚠️ Deseos</span> 30,8% (obj. ≤30% — viaje puntual)<br/>
+    <span style={{ color:'#22c55e' }}>✅ Ahorro</span> 48,5% (obj. ≥20%)
+  </div>
+</div>
+
+</div>
+
+</div>
+
+---
+
+## 🛒 Gastos Junio 2026 — Por categoría
+
+<ResponsiveContainer width="100%" height={400}>
+  <BarChart data={gastosJunio} layout="vertical"
+    margin={{ top:8, right:80, left:115, bottom:8 }}>
+    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" horizontal={false} />
+    <XAxis type="number" tickFormatter={v => `${v}€`}
+      tick={{ fill:'#94a3b8', fontSize:12 }} axisLine={false} tickLine={false} />
+    <YAxis type="category" dataKey="cat" width={110}
+      tick={{ fill:'#f8fafc', fontSize:12 }} axisLine={false} tickLine={false} />
+    <Tooltip content={<TipG />} cursor={{ fill:'#1e293b' }} />
+    <Bar dataKey="importe" radius={[0,6,6,0]}>
+      {gastosJunio.map((_,i) => <Cell key={i} fill={COLORS_G[i]} />)}
+      <LabelList dataKey="importe" position="right"
+        formatter={v => `${v.toFixed(0)}€`}
+        style={{ fill:'#94a3b8', fontSize:12 }} />
+    </Bar>
+  </BarChart>
+</ResponsiveContainer>
+
+<div style={{ textAlign:'right', color:'#64748b', fontSize:13, marginTop:8 }}>
+  Total: <strong style={{ color:'#f8fafc' }}>{eur(totalGast)}</strong> · 32 movimientos
+</div>
+
+---
+
+> **Nota:** Requiere un entorno MDX con Recharts instalado (Next.js, Docusaurus, Nextra…).
+> Para versión standalone en el navegador, usa el archivo `.xlsx` o pide una versión `.html`.
